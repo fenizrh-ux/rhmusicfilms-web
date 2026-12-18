@@ -598,6 +598,11 @@ nav .wrap{flex-wrap:nowrap}
 .planes .plan h3 small{-webkit-text-fill-color:#fff}
 .camara{-webkit-mask:linear-gradient(90deg,transparent,#000 34%),linear-gradient(#000 55%,transparent 96%);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 34%) intersect,linear-gradient(#000 55%,transparent 96%)}
 @media(max-width:1060px){.camara{opacity:.6}}
+/* foto real de la Sony FX30 */
+.camara{width:min(60vw,800px);aspect-ratio:1160/770;background:url(fx30.webp) center/cover no-repeat;animation:none;opacity:1;-webkit-mask:linear-gradient(90deg,transparent,#000 30%,#000 84%,transparent),linear-gradient(transparent,#000 12%,#000 66%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 30%,#000 84%,transparent) intersect,linear-gradient(transparent,#000 12%,#000 66%,transparent)}
+.band.planes{background-image:radial-gradient(50% 34% at 12% 100%,rgba(225,6,0,.42),transparent 70%),radial-gradient(46% 30% at 92% 100%,rgba(201,120,10,.34),transparent 70%),linear-gradient(118deg,rgba(190,5,0,.5) 0,rgba(90,0,0,.28) 9%,transparent 20%)}
+@media(max-width:1060px){.camara{width:64vw;opacity:.9}.planes .lead{max-width:30ch}}
+@media(max-width:700px){.camara{position:relative;width:calc(100% + 40px);margin:-40px -20px -60px;opacity:1;mask:linear-gradient(#0000,#000 14%,#000 76%,#0000);-webkit-mask:linear-gradient(#0000,#000 14%,#000 76%,#0000)}}
 /* botón de play abajo, para no tapar los títulos */
 .pl,.grande .pl{left:26px;top:auto;bottom:26px;margin:0}.grande .pl{width:76px;height:76px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
@@ -648,7 +653,7 @@ nav .wrap{flex-wrap:nowrap}
 <div class="strip"><div class="track"><div class="set"><span>Guion</span><i class="dia"></i><span>Dirección</span><i class="dia"></i><span>Grabación</span><i class="dia"></i><span>Edición</span><i class="dia"></i></div><div class="set" aria-hidden="true"><span>Guion</span><i class="dia"></i><span>Dirección</span><i class="dia"></i><span>Grabación</span><i class="dia"></i><span>Edición</span><i class="dia"></i></div><div class="set" aria-hidden="true"><span>Guion</span><i class="dia"></i><span>Dirección</span><i class="dia"></i><span>Grabación</span><i class="dia"></i><span>Edición</span><i class="dia"></i></div><div class="set" aria-hidden="true"><span>Guion</span><i class="dia"></i><span>Dirección</span><i class="dia"></i><span>Grabación</span><i class="dia"></i><span>Edición</span><i class="dia"></i></div><div class="set" aria-hidden="true"><span>Guion</span><i class="dia"></i><span>Dirección</span><i class="dia"></i><span>Grabación</span><i class="dia"></i><span>Edición</span><i class="dia"></i></div><div class="set" aria-hidden="true"><span>Guion</span><i class="dia"></i><span>Dirección</span><i class="dia"></i><span>Grabación</span><i class="dia"></i><span>Edición</span><i class="dia"></i></div></div></div>
 
 <section class="band planes" id="planes">
-  <div class="camara" aria-hidden="true"></div>
+  <div class="camara" role="img" aria-label="Cámara Sony FX30 de RH Music Films"></div>
   <div class="wrap">
     <p class="kick">Escoge el tuyo</p>
     <h2 class="doble">Planes de <em>video musical</em></h2>
