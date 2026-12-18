@@ -373,7 +373,6 @@ nav .wrap{flex-wrap:nowrap}
 .links a.on{color:#fff}
 
 /* portada */
-#chispas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .hero .wrap{position:relative}
 .hero h1{letter-spacing:.005em}
 .hero h1 span{padding-top:.06em;background:linear-gradient(100deg,transparent 42%,rgba(255,255,255,.95) 50%,transparent 58%) no-repeat,linear-gradient(180deg,#ff5a48 0%,#e10600 45%,#8a0200 100%);background-size:60% 100%,100% 100%;-webkit-background-clip:text;background-clip:text;animation:brilloH 6s ease-in-out infinite}
@@ -481,7 +480,7 @@ nav .wrap{flex-wrap:nowrap}
 .marco{position:absolute;inset:0;border:clamp(104px,14.500vw,200px) solid transparent;border-image:url(marco.webp) 300 fill stretch;pointer-events:none}
 .hero::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(46% 56% at 72% 48%,rgba(225,6,0,.34),transparent 70%);animation:late 5s ease-in-out infinite}
 @keyframes late{50%{opacity:.45}}
-#chispas{z-index:1}.hero .wrap{z-index:2;padding:0}
+.hero .wrap{z-index:2;padding:0}
 .hero .meta{padding-bottom:0}
 .hero .art{--c:26px;border:0;border-radius:0;box-shadow:none;background:linear-gradient(135deg,#fff,#6e6e6e 22%,#ff2a1a 40%,#6a0200 60%,#d8d8d8 82%,#777);clip-path:polygon(var(--c) 0,62% 0,calc(62% + 12px) 10px,100% 10px,100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,38% 100%,calc(38% - 12px) calc(100% - 10px),0 calc(100% - 10px),0 var(--c))}
 .hero .art video{inset:3px;width:calc(100% - 6px);height:calc(100% - 6px);clip-path:polygon(var(--c) 0,62% 0,calc(62% + 12px) 10px,100% 10px,100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,38% 100%,calc(38% - 12px) calc(100% - 10px),0 calc(100% - 10px),0 var(--c))}
@@ -680,7 +679,7 @@ nav .wrap{flex-wrap:nowrap}
   </div>
 </nav>
 
-<header class="hero" id="inicio"><div class="marco" aria-hidden="true"></div><canvas id="chispas" aria-hidden="true"></canvas>
+<header class="hero" id="inicio"><div class="marco" aria-hidden="true"></div>
   <div class="wrap portada">
     <div class="intro"><video id="intro" src="intro-loop.mp4" poster="poster-intro.jpg" muted loop playsinline autoplay preload="auto" aria-label="Intro animada del logo de RH Music Films"></video></div>
     <h1><span class="t1">Productora</span> <span class="t2">Audiovisual</span></h1>
@@ -1049,26 +1048,6 @@ nav .wrap{flex-wrap:nowrap}
   addEventListener('scroll', () => { if (!pend) { pend = true; requestAnimationFrame(alBajar); } }, { passive: true });
   alBajar();
 
-  // chispas rojas de la portada
-  const c = document.getElementById('chispas'), x = c.getContext('2d');
-  if (!quieto) {
-    let w, h, vivo = false;
-    const ps = Array.from({ length: 42 }, () => ({ x: Math.random(), y: Math.random(), r: 0.6 + Math.random() * 1.7, v: 0.0004 + Math.random() * 0.0011, f: Math.random() * 6.28 }));
-    const medir = () => { w = c.width = c.clientWidth; h = c.height = c.clientHeight; };
-    new ResizeObserver(medir).observe(c); medir();
-    const dibuja = t => {
-      if (!vivo) return;
-      x.clearRect(0, 0, w, h);
-      for (const p of ps) {
-        p.y -= p.v; if (p.y < -0.02) { p.y = 1.02; p.x = Math.random(); }
-        x.globalAlpha = 0.25 + 0.55 * Math.abs(Math.sin(t / 900 + p.f));
-        x.fillStyle = p.r > 1.6 ? '#ffffff' : '#ff3b28';
-        x.beginPath(); x.arc((p.x + Math.sin(t / 2600 + p.f) * 0.012) * w, p.y * h, p.r, 0, 6.29); x.fill();
-      }
-      requestAnimationFrame(dibuja);
-    };
-    new IntersectionObserver(es => { const v = es[es.length - 1].isIntersecting; if (v && !vivo) { vivo = true; requestAnimationFrame(dibuja); } else if (!v) vivo = false; }).observe(c);
-  }
 }
 </script>
 </body>
