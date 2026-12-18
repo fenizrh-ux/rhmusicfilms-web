@@ -693,6 +693,34 @@ nav .wrap{flex-wrap:nowrap}
 @media(min-width:1001px){.elenco{max-width:1120px;margin-inline:auto;gap:16px 18px}.cir{width:96px!important;height:96px!important}.cir img,.cir b{width:82px!important;height:82px!important}.nom strong{font-size:21px!important}.nom small{font-size:13px!important}}
 @media(max-width:1000px){.elenco{gap:10px 40px}.art2{flex-basis:290px}}
 @media(max-width:700px){.elenco{gap:8px}.art2{flex-basis:calc(50% - 4px)}}
+.apps .kick,.apps h2,.apps>.wrap>.lead{text-align:center}.apps>.wrap>.lead{margin-inline:auto}
+.app{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center;margin-top:44px;padding:clamp(22px,4vw,52px);border:1.5px solid transparent;border-radius:24px;background:radial-gradient(70% 90% at 22% 50%,#3a0502 0%,#120303 45%,#0b0b0b 100%) padding-box,var(--edge) border-box}
+.app.inv{background:radial-gradient(70% 90% at 78% 50%,#3a0502 0%,#120303 45%,#0b0b0b 100%) padding-box,var(--edge) border-box;grid-template-columns:minmax(0,1fr) minmax(0,.82fr)}.app.inv .app-v{order:2}
+.app-v{display:grid;justify-items:center;gap:20px;min-width:0}
+.cel{width:min(270px,74vw);padding:9px;border-radius:40px;border:2px solid transparent;background:linear-gradient(#050505,#050505) padding-box,var(--chrome) border-box;box-shadow:0 0 70px -14px rgba(255,42,26,.65),0 30px 50px -20px #000;transition:transform .5s}
+.cel img{display:block;width:100%;height:auto;border-radius:30px;transition:opacity .18s}
+.app:hover .cel{transform:translateY(-6px) rotate(-1.2deg)}
+.estilos{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.estilos button{min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid transparent;background:linear-gradient(#0d0d0d,#0d0d0d) padding-box,linear-gradient(135deg,#777,#333) border-box;color:#ddd;font:600 15px Inter,sans-serif;cursor:pointer}
+.estilos button[aria-pressed=true]{color:#fff;background:linear-gradient(180deg,#d10500,#7d0300) padding-box,var(--chrome) border-box}
+.estilos button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.app-h{display:flex;align-items:center;gap:18px}.app-h>img,.app-i{flex:none;width:84px;height:84px;border-radius:20px;box-shadow:0 0 0 1.5px #777,0 14px 26px -12px #000}
+.app-i{display:grid;place-items:center;background:radial-gradient(circle at 35% 25%,#333,#0a0a0a)}.app-i img{width:68px;height:auto}
+.app-h h3{font-size:clamp(30px,3.4vw,44px)}.app-h p{margin:8px 0 0;color:#d0d0d0;font-size:17px;line-height:1.4}
+.app ul{list-style:none;margin:26px 0;padding:0;display:grid;gap:14px}.app li{display:flex;gap:16px;align-items:center;color:#cfcfcf;line-height:1.5}.app li b{color:#fff}
+.app .baja{font-size:17px;min-height:56px;padding:0 28px}.app .baja svg{width:26px;height:26px}
+.ficha{margin:14px 0 0;color:#b5b5b5;font-size:15px}.ojo{margin:18px 0 0;padding-top:16px;border-top:1px solid #3a3a3a;color:#c4c4c4;font-size:15px;line-height:1.55}.ojo b{color:#fff}
+.aviso-b{margin:12px 0 0;color:#fff;font-size:15px}
+.apps h2::after{margin-inline:auto}
+.boveda{width:min(400px,78vw);max-width:100%;height:auto;filter:drop-shadow(0 0 40px rgba(255,42,26,.45)) drop-shadow(0 26px 26px #000)}
+.timon{transform-origin:200px 200px;transition:transform 1.4s cubic-bezier(.3,1.3,.5,1)}.app:hover .timon{transform:rotate(120deg)}
+.instala{margin-top:44px;text-align:center}.instala h3{font-size:30px}
+.instala ol{list-style:none;counter-reset:p;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;text-align:left}
+.instala li{counter-increment:p;padding-top:14px;border-top:2px solid #e10600;color:#d0d0d0;line-height:1.5}.instala li::before{content:counter(p);display:block;font:400 34px/1 Anton,sans-serif;color:#fff;margin-bottom:8px}.instala li b{color:#fff}
+.instala p{margin:24px auto 0;max-width:68ch;color:#b5b5b5;font-size:15px;line-height:1.6}
+@media(max-width:860px){.app,.app.inv{grid-template-columns:minmax(0,1fr)}.app.inv .app-v{order:0}.boveda{width:min(300px,70vw)}.instala ol{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.estilos{flex-wrap:nowrap;gap:6px}.estilos button{padding:0 12px;font-size:14px}.app .baja{width:100%;padding:0 12px}.app-h>img,.app-i{width:68px;height:68px}.app-i img{width:54px}.app-h{gap:14px}}
+@media(prefers-reduced-motion:reduce){.app:hover .cel,.app:hover .timon{transform:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
 </style>
 <script>document.documentElement.classList.add("js")</script>
@@ -708,6 +736,7 @@ nav .wrap{flex-wrap:nowrap}
       <a href="#portafolio">Portafolio</a>
       <a href="#galeria">Galería</a>
       <a href="#equipo">Equipos</a>
+      <a href="#apps">Apps</a>
       <a href="#nosotros">Nosotros</a>
       <a href="#contacto">Contacto</a>
     </div>
@@ -848,6 +877,51 @@ nav .wrap{flex-wrap:nowrap}
       <div class="step"><span class="ico sm"><svg viewBox="0 0 48 48" aria-hidden="true" class="li "><path d="M10 4h19l9 9v31H10zM29 4v9h9"/><path d="M16 20h16M16 27h16M16 34h9"/><path d="M30 41l1-4.500L41.500 26l3.500 3.500L34.500 40z" class="r"/></svg></span><h3>2. Guion</h3><p>Escribimos el guion y planeamos locaciones, vestuario y cronograma, con cotización clara desde el inicio.</p></div>
       <div class="step"><span class="ico sm"><svg viewBox="0 0 48 48" aria-hidden="true" class="li "><g class="clap"><path d="M5 18L41.500 8l1.800 6.500L5 22z"/><path d="M13 15.800l5 3.600M22 13.300l5 3.500M31 10.900l5 3.500"/></g><rect x="5" y="22" width="38" height="21" rx="3"/><path d="M11 30h14M11 36h9"/><circle cx="34" cy="33" r="3.500" class="r"/></svg></span><h3>3. Rodaje</h3><p>Dirigimos y grabamos con equipo profesional, cuidando cada toma.</p></div>
       <div class="step"><span class="ico sm"><svg viewBox="0 0 48 48" aria-hidden="true" class="li "><rect x="4" y="7" width="40" height="25" rx="3"/><path d="M4 38h40M4 43h40" stroke-dasharray="11 3"/><path d="M21 14v11l9-5.500z" class="r"/><path d="M30 35v11"/></svg></span><h3>4. Edición y entrega</h3><p>Editamos y le damos color de cine. Recibes tu video listo para publicar.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band apps" id="apps"><span class="ghostw" aria-hidden="true">APPS</span>
+  <div class="wrap">
+    <p class="kick">Hechas en casa</p>
+    <h2>Nuestras apps</h2>
+    <p class="lead">Dos apps creadas por RH Music Films para tu celular Android. Funcionan sin internet y sin crear cuenta.</p>
+    <article class="app">
+      <div class="app-v">
+        <div class="cel"><img id="cel-img" src="app-vinyl.webp" alt="RH Music Player con el estilo Vinilo" width="560" height="1212" loading="lazy"></div>
+        <div class="estilos" role="group" aria-label="Ver estilos de RH Music Player"><button type="button" data-e="retro" aria-pressed="false">Retro</button><button type="button" data-e="vinyl" aria-pressed="true">Vinilo</button><button type="button" data-e="pocket" aria-pressed="false">Hi-Fi</button><button type="button" data-e="neon" aria-pressed="false">Neón</button></div>
+      </div>
+      <div class="app-t">
+        <div class="app-h"><img src="app-player-icono.webp" alt="" width="84" height="84" loading="lazy"><div><h3>RH Music Player</h3><p>Tu música, sin datos y sin anuncios</p></div></div>
+        <ul>
+          <li><span class="ico md"><svg viewBox="0 0 48 48" aria-hidden="true" class="li "><path d="M18 36V11l22-5v25"/><circle cx="12.500" cy="36" r="5.500" class="r"/><circle cx="34.500" cy="31" r="5.500" class="r"/></svg></span><span><b>Suena sin internet.</b> Reproduce la música que ya tienes en el celular y trae 5 canciones de Feniz El Legendario.</span></li>
+          <li><span class="ico md"><svg viewBox="0 0 48 48" aria-hidden="true" class="li "><circle cx="24" cy="24" r="19"/><circle cx="24" cy="24" r="5" class="r"/><path d="M24 5v9M24 34v9M5 24h9M34 24h9"/></svg></span><span><b>4 estilos y el color que quieras.</b> Retro, Vinilo, Hi-Fi y Neón.</span></li>
+          <li><span class="ico md"><svg viewBox="0 0 48 48" aria-hidden="true" class="li "><path d="M11 5v38M24 5v38M37 5v38"/><circle cx="11" cy="30" r="5" class="r"/><circle cx="24" cy="16" r="5" class="r"/><circle cx="37" cy="26" r="5" class="r"/></svg></span><span><b>Ecualizador, playlists y favoritas.</b> También temporizador para dormir.</span></li>
+          <li><span class="ico md"><svg viewBox="0 0 48 48" aria-hidden="true" class="li "><path d="M42 30c1-13-7-22-18-22S5 16 5 28v7a4 4 0 0 0 4 4h14l4-7"/><path d="M42 30H27c-4 0-6-3-6-6s2-6 6-6h12.500c1.800 3.500 2.700 7.500 2.500 12z" class="r"/><path d="M42 30l-2 9H23"/></svg></span><span><b>Modo Moto.</b> Botones grandes y fáciles de tocar.</span></li>
+        </ul>
+        <a class="btn baja" href="https://github.com/fenizrh-ux/rhmusicfilms-web/releases/download/apps/RH-Music-Player-v2.2.apk" data-app="RH Music Player"><svg viewBox="0 0 48 48" aria-hidden="true" class="li "><path d="M24 5v26M13 21l11 11 11-11M7 34v8h34v-8"/></svg>Descargar para Android</a>
+        <p class="ficha">Versión 2.2 · 30 MB · Android 7 o superior</p>
+      </div>
+    </article>
+    <article class="app inv">
+      <div class="app-v"><svg class="boveda" viewBox="0 0 400 400" aria-hidden="true"><defs><linearGradient id="vb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#8a8a8a"/><stop offset=".55" stop-color="#e9e9e9"/><stop offset="1" stop-color="#4c4c4c"/></linearGradient><linearGradient id="vr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff5a48"/><stop offset=".5" stop-color="#c40500"/><stop offset="1" stop-color="#4a0000"/></linearGradient><radialGradient id="vd" cx=".35" cy=".25" r=".9"><stop offset="0" stop-color="#3a3a3a"/><stop offset=".6" stop-color="#141414"/><stop offset="1" stop-color="#050505"/></radialGradient></defs><circle cx="200" cy="200" r="194" fill="url(#vb)"/><circle cx="200" cy="200" r="184" fill="#0b0b0b"/><rect x="197" y="22" width="6" height="16" rx="2" fill="#ff2a1a" transform="rotate(0 200 200)"/><rect x="197" y="22" width="6" height="9" rx="2" fill="#cfcfcf" transform="rotate(10 200 200)"/><rect x="197" y="22" width="6" height="9" rx="2" fill="#cfcfcf" transform="rotate(20 200 200)"/><rect x="197" y="22" width="6" height="16" rx="2" fill="#cfcfcf" transform="rotate(30 200 200)"/><rect x="197" y="22" width="6" height="9" rx="2" fill="#cfcfcf" transform="rotate(40 200 200)"/><rect x="197" y="22" width="6" height="9" rx="2" fill="#cfcfcf" transform="rotate(50 200 200)"/><rect x="197" y="22" width="6" height="16" rx="2" fill="#cfcfcf" transform="rotate(60 200 200)"/><rect x="197" y="22" width="6" height="9" rx="2" fill="#cfcfcf" transform="rotate(70 200 200)"/><rect x="197" y="22" width="6" height="9" rx="2" fill="#cfcfcf" transform="rotate(80 200 200)"/><rect x="197" y="22" width="6" height="16" rx="2" fill="#ff2a1a" transform="rotate(90 200 200)"/><rect x="197" y="22" width="6" height="9" rx="2" fill="#cfcfcf" transform="rotate(100 200 200)"/><rect x="197" y="22" width="6" height="9" rx="2" fill="#cfcfcf" transform="rotate(110 200 200)"/><rect x="197" y="22" width="6" height="16" rx="2" fill="#cfcfcf" transform="rotate(120 200 200)"/><rect x="197" y="22" width="6" height="9" rx="2" fill="#cfcfcf" transform="rotate(130 200 200)"/><rect x="197" y="22" width="6" height="9" rx="2" fill="#cfcfcf" transform="rotate(140 200 200)"/><rect x="197" y="22" width="6" height="16" rx="2" fill="#cfcfcf" transform="rotate(150 200 200)"/><rect x="197" y="22" width="6" height="9" rx="2" fill="#cfcfcf" transform="rotate(160 200 200)"/><rect x="197" y="22" width="6" height="9" rx="2" fill="#cfcfcf" transform="rotate(170 200 200)"/><rect x="197" y="22" width="6" height="16" rx="2" fill="#ff2a1a" transform="rotate(180 200 200)"/><rect x="197" y="22" width="6" height="9" rx="2" fill="#cfcfcf" transform="rotate(190 200 200)"/><rect x="197" y="22" width="6" height="9" rx="2" fill="#cfcfcf" transform="rotate(200 200 200)"/><rect x="197" y="22" width="6" height="16" rx="2" fill="#cfcfcf" transform="rotate(210 200 200)"/><rect x="197" y="22" width="6" height="9" rx="2" fill="#cfcfcf" transform="rotate(220 200 200)"/><rect x="197" y="22" width="6" height="9" rx="2" fill="#cfcfcf" transform="rotate(230 200 200)"/><rect x="197" y="22" width="6" height="16" rx="2" fill="#cfcfcf" transform="rotate(240 200 200)"/><rect x="197" y="22" width="6" height="9" rx="2" fill="#cfcfcf" transform="rotate(250 200 200)"/><rect x="197" y="22" width="6" height="9" rx="2" fill="#cfcfcf" transform="rotate(260 200 200)"/><rect x="197" y="22" width="6" height="16" rx="2" fill="#ff2a1a" transform="rotate(270 200 200)"/><rect x="197" y="22" width="6" height="9" rx="2" fill="#cfcfcf" transform="rotate(280 200 200)"/><rect x="197" y="22" width="6" height="9" rx="2" fill="#cfcfcf" transform="rotate(290 200 200)"/><rect x="197" y="22" width="6" height="16" rx="2" fill="#cfcfcf" transform="rotate(300 200 200)"/><rect x="197" y="22" width="6" height="9" rx="2" fill="#cfcfcf" transform="rotate(310 200 200)"/><rect x="197" y="22" width="6" height="9" rx="2" fill="#cfcfcf" transform="rotate(320 200 200)"/><rect x="197" y="22" width="6" height="16" rx="2" fill="#cfcfcf" transform="rotate(330 200 200)"/><rect x="197" y="22" width="6" height="9" rx="2" fill="#cfcfcf" transform="rotate(340 200 200)"/><rect x="197" y="22" width="6" height="9" rx="2" fill="#cfcfcf" transform="rotate(350 200 200)"/><circle cx="200" cy="200" r="163" fill="url(#vd)" stroke="url(#vr)" stroke-width="4"/><circle cx="334.9" cy="255.9" r="9" fill="url(#vb)" stroke="#111" stroke-width="2"/><circle cx="255.9" cy="334.9" r="9" fill="url(#vb)" stroke="#111" stroke-width="2"/><circle cx="144.1" cy="334.9" r="9" fill="url(#vb)" stroke="#111" stroke-width="2"/><circle cx="65.1" cy="255.9" r="9" fill="url(#vb)" stroke="#111" stroke-width="2"/><circle cx="65.1" cy="144.1" r="9" fill="url(#vb)" stroke="#111" stroke-width="2"/><circle cx="144.1" cy="65.1" r="9" fill="url(#vb)" stroke="#111" stroke-width="2"/><circle cx="255.9" cy="65.1" r="9" fill="url(#vb)" stroke="#111" stroke-width="2"/><circle cx="334.9" cy="144.1" r="9" fill="url(#vb)" stroke="#111" stroke-width="2"/><g class="timon"><g transform="rotate(0 200 200)"><rect x="193" y="76" width="14" height="60" rx="7" fill="url(#vb)"/><circle cx="200" cy="76" r="13" fill="url(#vr)" stroke="#fff" stroke-opacity=".5"/></g><g transform="rotate(60 200 200)"><rect x="193" y="76" width="14" height="60" rx="7" fill="url(#vb)"/><circle cx="200" cy="76" r="13" fill="url(#vr)" stroke="#fff" stroke-opacity=".5"/></g><g transform="rotate(120 200 200)"><rect x="193" y="76" width="14" height="60" rx="7" fill="url(#vb)"/><circle cx="200" cy="76" r="13" fill="url(#vr)" stroke="#fff" stroke-opacity=".5"/></g><g transform="rotate(180 200 200)"><rect x="193" y="76" width="14" height="60" rx="7" fill="url(#vb)"/><circle cx="200" cy="76" r="13" fill="url(#vr)" stroke="#fff" stroke-opacity=".5"/></g><g transform="rotate(240 200 200)"><rect x="193" y="76" width="14" height="60" rx="7" fill="url(#vb)"/><circle cx="200" cy="76" r="13" fill="url(#vr)" stroke="#fff" stroke-opacity=".5"/></g><g transform="rotate(300 200 200)"><rect x="193" y="76" width="14" height="60" rx="7" fill="url(#vb)"/><circle cx="200" cy="76" r="13" fill="url(#vr)" stroke="#fff" stroke-opacity=".5"/></g><circle cx="200" cy="200" r="92" fill="none" stroke="url(#vb)" stroke-width="12"/></g><circle cx="200" cy="200" r="84" fill="#0a0a0a" stroke="#e10600" stroke-width="3"/><image href="logo.webp" x="137" y="140" width="126" height="120"/></svg></div>
+      <div class="app-t">
+        <div class="app-h"><span class="app-i"><img src="logo.webp" alt="" loading="lazy"></span><div><h3>RH Vault</h3><p>Galería y bóveda privada para tus fotos y videos</p></div></div>
+        <ul>
+          <li><span class="ico md"><svg viewBox="0 0 48 48" aria-hidden="true" class="li "><rect x="8" y="21" width="32" height="22" rx="4"/><path d="M14 21v-6a10 10 0 0 1 20 0v6M24 34v4"/><circle cx="24" cy="31" r="3.500" class="r"/></svg></span><span><b>Bóveda cifrada.</b> Entras con tu PIN o tu huella.</span></li>
+          <li><span class="ico md"><svg viewBox="0 0 48 48" aria-hidden="true" class="li "><rect x="5" y="9" width="38" height="30" rx="4"/><path d="M5 33l11-11 9 9 6-6 12 11"/><circle cx="33" cy="17" r="3.500" class="r"/></svg></span><span><b>Galería completa.</b> Álbumes, favoritos, búsqueda y papelera.</span></li>
+          <li><span class="ico md"><svg viewBox="0 0 48 48" aria-hidden="true" class="li "><path d="M9 39l3-9L33 9l6 6-21 21zM28 14l6 6"/><path d="M36 28l1.800 4.200L42 34l-4.200 1.800L36 40l-1.800-4.200L30 34l4.200-1.800z" class="r"/></svg></span><span><b>Editor de fotos.</b> Recorte, filtros, texto, stickers y tu logo.</span></li>
+          <li><span class="ico md"><svg viewBox="0 0 48 48" aria-hidden="true" class="li "><rect x="5" y="11" width="38" height="26" rx="3"/><path d="M13 11v26M35 11v26M5 19h8M5 29h8M35 19h8M35 29h8"/><path d="M20 18v12l9-6z" class="r"/></svg></span><span><b>Editor de video.</b> Corta, une, pon música y exporta hasta en 4K.</span></li>
+        </ul>
+        <a class="btn baja" href="https://github.com/fenizrh-ux/rhmusicfilms-web/releases/download/apps/RH-Vault-v0.6.0.apk" data-app="RH Vault"><svg viewBox="0 0 48 48" aria-hidden="true" class="li "><path d="M24 5v26M13 21l11 11 11-11M7 34v8h34v-8"/></svg>Descargar para Android</a>
+        <p class="ficha">Versión 0.6.0 · 7 MB · Android 10 o superior</p>
+        <p class="ojo"><b>Guarda bien tu PIN y tu clave de recuperación.</b> Sin ellos no podemos recuperar tus archivos. Antes de desinstalar la app, saca lo que tengas en la bóveda.</p>
+      </div>
+    </article>
+    <div class="instala">
+      <h3>Cómo se instala</h3>
+      <ol><li>Toca <b>Descargar para Android</b>.</li><li>Abre el archivo desde las descargas de tu celular.</li><li>Si Android lo pide, permite instalar apps de esta fuente.</li><li>Toca <b>Instalar</b> y listo.</li></ol>
+      <p>Las apps son solo para Android, no se pueden instalar en iPhone. Como no vienen de Play Store, tu celular puede mostrar un aviso antes de instalar.</p>
     </div>
   </div>
 </section>
@@ -1017,7 +1091,7 @@ nav .wrap{flex-wrap:nowrap}
   const $$ = q => [...document.querySelectorAll(q)];
 
   // entrada de cada bloque al bajar
-  const grupos = ['.dato', '.plan', '.tira > div', '.band .kick', '.band h2', '.band .lead', '.plans .badge-top', '.gear', '.art2', '.foto', '.bts figure', '.crew', '.step', '.zona', '.faq details', '.social', '.vid', '.genres span', '.badge', 'form'];
+  const grupos = ['.dato', '.plan', '.tira > div', '.band .kick', '.band h2', '.band .lead', '.plans .badge-top', '.gear', '.art2', '.foto', '.bts figure', '.crew', '.step', '.zona', '.faq details', '.social', '.vid', '.app', '.instala li', '.genres span', '.badge', 'form'];
   if (!quieto && 'IntersectionObserver' in window) {
     const ver = new IntersectionObserver(es => es.forEach(e => {
       if (!e.isIntersecting) return;
@@ -1121,6 +1195,23 @@ nav .wrap{flex-wrap:nowrap}
   };
   addEventListener('scroll', () => { if (!pend) { pend = true; requestAnimationFrame(alBajar); } }, { passive: true });
   alBajar();
+
+  // apps: cambia el estilo que se ve en el celular
+  const cel = document.getElementById('cel-img'), bts = $$('.estilos button');
+  const verEstilo = b => {
+    bts.forEach(x => x.setAttribute('aria-pressed', x === b));
+    cel.style.opacity = 0;
+    const n = new Image(); n.onload = () => { cel.src = n.src; cel.alt = 'RH Music Player con el estilo ' + b.textContent; cel.style.opacity = 1; }; n.onerror = () => { cel.style.opacity = 1; };
+    n.src = 'app-' + b.dataset.e + '.webp';
+  };
+  bts.forEach(b => b.addEventListener('click', () => verEstilo(b)));
+  $$('.baja').forEach(a => a.addEventListener('click', e => {
+    if (!borrador) return;
+    e.preventDefault();
+    if (a.nextElementSibling.className === 'aviso-b') return;
+    const p = document.createElement('p'); p.className = 'aviso-b'; p.setAttribute('role', 'status');
+    p.textContent = 'Este es el borrador. La descarga de ' + a.dataset.app + ' se activa al publicar la página.'; a.after(p);
+  }));
 
 }
 </script>
