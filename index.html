@@ -475,6 +475,58 @@ nav .wrap{flex-wrap:nowrap}
 @media(min-width:1061px){.meta{gap:10px}.hero .wrap{grid-template-columns:minmax(0,1.08fr) minmax(0,1.1fr)}}
 @media(max-width:1060px){.meta div{min-width:0}}
 @media(max-width:600px){html{scroll-padding-top:96px}}
+/* ===== FUTURISTA: marco, panal y galería ===== */
+.hero{overflow:hidden;background:#0d0d0d;padding:clamp(70px,7vw,104px) max(7vw,34px) clamp(64px,7vw,100px)}
+.hero::after{display:none}
+.marco{position:absolute;inset:0;border:clamp(104px,14.500vw,200px) solid transparent;border-image:url(marco.webp) 300 fill stretch;pointer-events:none}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(46% 56% at 72% 48%,rgba(225,6,0,.34),transparent 70%);animation:late 5s ease-in-out infinite}
+@keyframes late{50%{opacity:.45}}
+#chispas{z-index:1}.hero .wrap{z-index:2;padding:0}
+.hero .meta{padding-bottom:0}
+.hero .art{--c:26px;border:0;border-radius:0;box-shadow:none;background:linear-gradient(135deg,#fff,#6e6e6e 22%,#ff2a1a 40%,#6a0200 60%,#d8d8d8 82%,#777);clip-path:polygon(var(--c) 0,62% 0,calc(62% + 12px) 10px,100% 10px,100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,38% 100%,calc(38% - 12px) calc(100% - 10px),0 calc(100% - 10px),0 var(--c))}
+.hero .art video{inset:3px;width:calc(100% - 6px);height:calc(100% - 6px);clip-path:polygon(var(--c) 0,62% 0,calc(62% + 12px) 10px,100% 10px,100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,38% 100%,calc(38% - 12px) calc(100% - 10px),0 calc(100% - 10px),0 var(--c))}
+.hero .replay{right:22px;bottom:22px}
+.meta div{border-radius:0;box-shadow:none;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);border-bottom:4px solid #b80500}
+
+/* panal de fondo en las secciones oscuras */
+.band:not(.claro)::before{content:"";position:absolute;inset:0;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='48.5'%3E%3Cpath d='M14 0v8.080L0 16.160v16.160l14 8.080v8.080M14 8.080l14 8.080v16.160l-14 8.080' fill='none' stroke='%23fff' stroke-opacity='.11'/%3E%3C/svg%3E");-webkit-mask:linear-gradient(100deg,#000,transparent 34%,transparent 66%,#000);mask:linear-gradient(100deg,#000,transparent 34%,transparent 66%,#000)}
+.band:not(.claro):not(.contact){background-color:#0d0d0d;background-image:radial-gradient(60% 70% at 50% 30%,#232323,transparent 75%)}
+
+/* galería */
+.galeria{border-block:2px solid transparent;border-image:linear-gradient(90deg,transparent,#ff2a1a 25%,#fff 50%,#ff2a1a 75%,transparent) 1}
+.galeria .kick,.galeria h2{text-align:center}
+.galeria .kick{font-size:clamp(26px,3.400vw,40px)}
+.galeria h2{font-size:clamp(56px,8vw,100px);text-transform:uppercase;letter-spacing:.02em;filter:drop-shadow(0 2px 0 #c20500) drop-shadow(0 3px 0 #6d0200) drop-shadow(0 18px 22px rgba(0,0,0,.8))}
+.galeria h2::after{margin-inline:auto;background:linear-gradient(90deg,transparent,#ff2a1a,transparent)}
+.mosaico{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:clamp(84px,9vw,114px);gap:14px;margin-top:48px}
+.foto{position:relative;grid-column:span 4;grid-row:span 4;padding:0;border:0;overflow:hidden;background:#111;cursor:pointer;color:#fff;--k:22px;clip-path:polygon(var(--k) 0,100% 0,100% calc(100% - var(--k)),calc(100% - var(--k)) 100%,0 100%,0 var(--k))}
+.g-banda{grid-column:span 7}.g-fiesta,.g-sombrero{grid-column:span 5;grid-row:span 2}
+.g-pareja{grid-column:span 7;grid-row:span 3}.g-canto{grid-column:span 5;grid-row:span 3}
+.foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.080) brightness(.86);transform:scale(1.010);transition:filter .6s,transform 1.100s cubic-bezier(.2,.7,.2,1)}
+.g-fiesta img{object-position:50% 30%}.g-sombrero img{object-position:50% 34%}.g-sarita img{object-position:50% 100%}.g-dupla img{object-position:50% 20%}
+.foto::before{content:"";position:absolute;inset:0;z-index:2;opacity:0;transition:opacity .4s;clip-path:inherit;padding:3px;background:linear-gradient(135deg,#fff,#ff2a1a 30%,#7a0200 60%,#fff);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.foto::after{content:"";position:absolute;inset:0;z-index:1;opacity:0;transition:opacity .4s;background:linear-gradient(transparent 55%,rgba(0,0,0,.8)),linear-gradient(#ff4a3a,#ff4a3a) 12px 12px/calc(100% - 24px) 1px no-repeat,linear-gradient(#ff4a3a,#ff4a3a) 12px calc(100% - 12px)/calc(100% - 24px) 1px no-repeat,linear-gradient(#ff4a3a,#ff4a3a) 12px 12px/1px calc(100% - 24px) no-repeat,linear-gradient(#ff4a3a,#ff4a3a) calc(100% - 12px) 12px/1px calc(100% - 24px) no-repeat}
+.foto span{position:absolute;left:26px;bottom:22px;z-index:3;font:italic 700 clamp(17px,1.900vw,23px)/1.2 "Playfair Display",Georgia,serif;text-shadow:0 2px 8px #000;opacity:0;transform:translateY(10px);transition:opacity .4s,transform .4s}
+.foto:hover img,.foto:focus-visible img,.foto.viva img{filter:none;transform:scale(1.060)}
+.foto:hover::before,.foto:hover::after,.foto:hover span,.foto:focus-visible::before,.foto:focus-visible::after,.foto:focus-visible span,.foto.viva::before,.foto.viva::after,.foto.viva span{opacity:1;transform:none}
+.foto:focus-visible{outline:0}
+.visor{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:rgba(5,5,5,.95);color:#fff}
+.visor[open]{display:grid;place-items:center;align-content:center;gap:14px}
+.visor img{max-width:min(92vw,1300px);max-height:80dvh;width:auto;height:auto;object-fit:contain;border:2px solid #b80500;box-shadow:0 0 70px rgba(225,6,0,.35)}
+.visor p{font:italic 700 24px/1.2 "Playfair Display",Georgia,serif}
+.visor button{position:absolute;width:54px;height:54px;border:0;background:linear-gradient(180deg,#ff2a1a,#8f0300);color:#fff;font:400 34px/1 Inter,sans-serif;cursor:pointer;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
+.visor button:hover{filter:brightness(1.200)}
+.vx{top:18px;right:18px}.vp{left:14px;top:50%;translate:0 -50%}.vn{right:14px;top:50%;translate:0 -50%}
+.g-sarita span,.g-bosque span{display:none}
+@media(min-width:1061px){.hero{padding-inline:max(8.500vw,60px)}.hero h1{font-size:clamp(54px,8.300vw,108px)}.meta strong{font-size:24px}.meta div{padding:11px 10px;font-size:12.500px}}
+@media(max-width:1060px){.links a{padding:10px 8px;font-size:14px}}
+@media(max-width:700px){
+ .hero{padding-inline:30px}
+ .mosaico{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:auto;gap:10px}
+ .foto,.foto.g-banda,.foto.g-pareja,.foto.g-canto,.foto.g-fiesta,.foto.g-sombrero{grid-column:span 2;grid-row:auto;aspect-ratio:16/10}
+ .foto.g-dupla{aspect-ratio:4/5}.foto.g-sarita,.foto.g-bosque{grid-column:span 1;aspect-ratio:3/4}
+ .foto span{left:20px;bottom:18px}
+}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
 </style>
 <script>document.documentElement.classList.add("js")</script>
@@ -488,6 +540,7 @@ nav .wrap{flex-wrap:nowrap}
     <div class="links">
       <a href="#planes">Planes</a>
       <a href="#portafolio">Portafolio</a>
+      <a href="#galeria">Galería</a>
       <a href="#equipo">Equipos</a>
       <a href="#nosotros">Nosotros</a>
       <a href="#contacto">Contacto</a>
@@ -496,7 +549,7 @@ nav .wrap{flex-wrap:nowrap}
   </div>
 </nav>
 
-<header class="hero" id="inicio"><canvas id="chispas" aria-hidden="true"></canvas>
+<header class="hero" id="inicio"><div class="marco" aria-hidden="true"></div><canvas id="chispas" aria-hidden="true"></canvas>
   <div class="wrap">
     <div>
       <h1>Tu música<span>en cine.</span></h1>
@@ -560,6 +613,30 @@ nav .wrap{flex-wrap:nowrap}
       <div class="cta"><a class="btn" href="https://www.youtube.com/playlist?list=PLhMf8536c1bNAGFYbuGTqYHX5YPRmjiv2" target="_blank" rel="noopener">Ver todos los videos</a></div>
     </div>
   </div>
+</section>
+
+<section class="band galeria" id="galeria">
+  <div class="wrap">
+    <p class="kick">Momentos</p>
+    <h2>Galería</h2>
+    <div class="mosaico">
+      <button type="button" class="foto g-banda" aria-label="Ampliar foto: En vivo"><img src="g-banda.webp" alt="Cantante con sombrero y banda en vivo en un bar, video musical de RH Music Films" loading="lazy" width="1500" height="844"><span>En vivo</span></button>
+      <button type="button" class="foto g-fiesta" aria-label="Ampliar foto: Fiesta y color"><img src="g-fiesta.webp" alt="Cantante con vestido rojo y micrófono, video musical de RH Music Films" loading="lazy" width="1500" height="844"><span>Fiesta y color</span></button>
+      <button type="button" class="foto g-sombrero" aria-label="Ampliar foto: Con el alma"><img src="g-sombrero.webp" alt="Cantante de sombrero negro junto al micrófono, video musical de RH Music Films" loading="lazy" width="1500" height="844"><span>Con el alma</span></button>
+      <button type="button" class="foto g-dupla" aria-label="Ampliar foto: La dupla"><img src="g-dupla.webp" alt="Retrato de dos artistas en un jardín, fotografía de RH Music Films" loading="lazy" width="1125" height="1500"><span>La dupla</span></button>
+      <button type="button" class="foto g-sarita" aria-label="Ampliar foto: Sarita Forero"><img src="g-sarita.webp" alt="Sarita Forero con vestido rojo en el bosque, fotografía de RH Music Films" loading="lazy" width="1080" height="1440"><span>Sarita Forero</span></button>
+      <button type="button" class="foto g-bosque" aria-label="Ampliar foto: Entre la luz y la sombra"><img src="g-bosque.webp" alt="Artista con vestido rojo en el bosque, fotografía de RH Music Films" loading="lazy" width="1080" height="1440"><span>Entre la luz y la sombra</span></button>
+      <button type="button" class="foto g-pareja" aria-label="Ampliar foto: Historias de amor"><img src="g-pareja.webp" alt="Pareja frente a frente en un video musical de RH Music Films" loading="lazy" width="1500" height="844"><span>Historias de amor</span></button>
+      <button type="button" class="foto g-canto" aria-label="Ampliar foto: Puro sentimiento"><img src="g-canto.webp" alt="Cantante con vestido dorado, video musical de RH Music Films" loading="lazy" width="1500" height="844"><span>Puro sentimiento</span></button>
+    </div>
+  </div>
+  <dialog class="visor" id="visor" aria-label="Foto ampliada">
+    <img id="v-img" alt="">
+    <p id="v-txt"></p>
+    <button type="button" class="vx" id="v-cerrar" aria-label="Cerrar">×</button>
+    <button type="button" class="vp" id="v-ant" aria-label="Anterior">‹</button>
+    <button type="button" class="vn" id="v-sig" aria-label="Siguiente">›</button>
+  </dialog>
 </section>
 
 <section class="band equipo" id="equipo"><span class="ghostw" aria-hidden="true">RODAJE</span>
@@ -757,7 +834,7 @@ nav .wrap{flex-wrap:nowrap}
   const $$ = q => [...document.querySelectorAll(q)];
 
   // entrada de cada bloque al bajar
-  const grupos = ['.meta div', '.band .kick', '.band h2', '.band .lead', '.plans .badge-top', '.gear', '.bts figure', '.crew', '.step', '.zona', '.faq details', '.social', '.screen', '.genres span', '.badge', 'form'];
+  const grupos = ['.meta div', '.band .kick', '.band h2', '.band .lead', '.plans .badge-top', '.gear', '.foto', '.bts figure', '.crew', '.step', '.zona', '.faq details', '.social', '.screen', '.genres span', '.badge', 'form'];
   if (!quieto && 'IntersectionObserver' in window) {
     const ver = new IntersectionObserver(es => es.forEach(e => {
       if (!e.isIntersecting) return;
@@ -782,6 +859,23 @@ nav .wrap{flex-wrap:nowrap}
       requestAnimationFrame(paso);
     }).observe(el);
   });
+
+  // galería: visor, flechas, teclado y deslizar; en celular la foto del centro toma color
+  const fotos = $$('.foto'), visor = document.getElementById('visor'), vi = document.getElementById('v-img'), vt = document.getElementById('v-txt');
+  let cual = 0, x0 = null;
+  const pon = i => { cual = (i + fotos.length) % fotos.length; const im = fotos[cual].querySelector('img'); vi.src = im.src; vi.alt = im.alt; vt.textContent = fotos[cual].textContent; };
+  fotos.forEach((f, i) => f.addEventListener('click', () => { pon(i); visor.showModal(); }));
+  document.getElementById('v-cerrar').addEventListener('click', () => visor.close());
+  document.getElementById('v-ant').addEventListener('click', () => pon(cual - 1));
+  document.getElementById('v-sig').addEventListener('click', () => pon(cual + 1));
+  visor.addEventListener('click', e => { if (e.target === visor) visor.close(); });
+  visor.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') pon(cual - 1); if (e.key === 'ArrowRight') pon(cual + 1); });
+  visor.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+  visor.addEventListener('touchend', e => { const d = e.changedTouches[0].clientX - x0; if (Math.abs(d) > 50) pon(cual + (d < 0 ? 1 : -1)); });
+  if (matchMedia('(hover: none)').matches) {
+    const color = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('viva', e.isIntersecting)), { rootMargin: '-32% 0px -32% 0px' });
+    fotos.forEach(f => color.observe(f));
+  }
 
   // luz que sigue el cursor en las tarjetas
   $$('.gear, .plan, .social, .zona').forEach(c => {
