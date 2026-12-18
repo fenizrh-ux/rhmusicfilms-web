@@ -683,6 +683,11 @@ nav .wrap{flex-wrap:nowrap}
 @media(max-width:1180px){.elenco{gap:8px}.art2{gap:11px;padding-inline:6px}.cir{width:70px;height:70px}.cir img,.cir b{width:57px;height:57px}}
 @media(max-width:1000px){.elenco{grid-template-columns:repeat(2,minmax(0,300px));justify-content:center;gap:10px 40px}}
 @media(max-width:700px){.elenco{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.art2{gap:10px;padding:8px 4px 8px 4px}.cir{width:60px;height:60px}.cir img,.cir b{width:49px;height:49px}.cir b{font-size:17px}.nom strong{font-size:16px}.nom small{font-size:12px}}
+/* artistas centrados, sin huecos */
+.elenco{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
+.art2{flex:0 0 calc(20% - 12px)}
+@media(max-width:1000px){.elenco{gap:10px 40px}.art2{flex-basis:290px}}
+@media(max-width:700px){.elenco{gap:8px}.art2{flex-basis:calc(50% - 4px)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
 </style>
 <script>document.documentElement.classList.add("js")</script>
@@ -786,8 +791,7 @@ nav .wrap{flex-wrap:nowrap}
       <button type="button" class="art2" data-yt="ZGcF28r8CcI" data-fuera data-v="Falsas Ilusiones" aria-label="Jeny López: ver Falsas Ilusiones"><span class="cir" aria-hidden="true"><i></i><b>JL</b></span><span class="nom"><strong>Jeny López</strong><small>Falsas Ilusiones</small></span></button>
       <button type="button" class="art2" data-yt="UWjbLEwzGWs" data-v="Amigos" aria-label="Paul Álvarez: ver Amigos"><span class="cir" aria-hidden="true"><i></i><b>PÁ</b></span><span class="nom"><strong>Paul Álvarez</strong><small>Amigos</small></span></button>
       <button type="button" class="art2" data-yt="PDE2YHuoCEE" data-v="Lobo De Oveja" aria-label="Sarita Forero: ver Lobo De Oveja"><span class="cir" aria-hidden="true"><i></i><img src="a-sarita.webp" alt="" width="360" height="360" loading="lazy"></span><span class="nom"><strong>Sarita Forero</strong><small>Lobo De Oveja</small></span></button>
-      <button type="button" class="art2" data-yt="WX2jshaqHUE" data-v="El Beber Me Llama" aria-label="July Grajales: ver El Beber Me Llama"><span class="cir" aria-hidden="true"><i></i><b>JG</b></span><span class="nom"><strong>July Grajales</strong><small>El Beber Me Llama</small></span></button>
-      <button type="button" class="art2" data-yt="CuXt2PwieAQ" data-v="Vuelve A Tu Guarida" aria-label="Víctor Rodas: ver Vuelve A Tu Guarida"><span class="cir" aria-hidden="true"><i></i><b>VR</b></span><span class="nom"><strong>Víctor Rodas</strong><small>Vuelve A Tu Guarida</small></span></button>
+      <button type="button" class="art2" data-yt="O-OqM-fGi8I" data-v="Clap Clap" aria-label="Landa Freak: ver Clap Clap"><span class="cir" aria-hidden="true"><i></i><b>LF</b></span><span class="nom"><strong>Landa Freak</strong><small>Clap Clap</small></span></button>
     </div>
   </div>
 </section>
