@@ -657,6 +657,32 @@ nav .wrap{flex-wrap:nowrap}
 .hero .portada h1::after{transform:scaleX(-1)}
 .hero .portada .lead{margin-top:14px}
 @media(max-width:700px){.intro{margin-bottom:-5vw}.hero .portada h1{font-size:7.300vw;letter-spacing:.04em}.hero .portada h1 .t2{margin-right:-.04em}.hero .portada h1::before,.hero .portada h1::after{display:none}}
+/* artistas */
+.artistas{padding-block:clamp(44px,5vw,70px)}
+.artistas .kick,.artistas h2{text-align:center}
+.band.artistas h2{font-size:clamp(28px,3.600vw,44px)}
+.artistas h2::after{margin-inline:auto;background:linear-gradient(90deg,transparent,#ff2a1a,transparent)}
+.elenco{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:38px}
+.art2{position:relative;display:flex;align-items:center;gap:14px;min-width:0;padding:10px 12px 10px 10px;border:0;background:none;color:#fff;text-align:left;font:inherit;cursor:pointer;isolation:isolate;overflow:hidden;--k:14px;clip-path:polygon(var(--k) 0,100% 0,100% calc(100% - var(--k)),calc(100% - var(--k)) 100%,0 100%,0 var(--k))}
+.art2::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(225,6,0,.34),rgba(225,6,0,.04));opacity:0;transform:translateX(-30%);transition:opacity .35s,transform .45s}
+.art2::after{content:"";position:absolute;top:0;bottom:0;left:-40%;width:30%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.28),transparent);opacity:0}
+.art2:hover::before,.art2:focus-visible::before,.art2.activo::before{opacity:1;transform:none}
+.art2.activo::after{animation:barre .65s ease-out}
+@keyframes barre{0%{left:-40%;opacity:1}100%{left:115%;opacity:1}}
+.cir{position:relative;flex:none;width:80px;height:80px;border-radius:50%;display:grid;place-items:center;transition:transform .35s}
+.cir i{position:absolute;inset:0;border-radius:50%;background:conic-gradient(#ff2a1a,#fff 9%,#ff2a1a 18%,#5a0200 36%,#777 50%,#fff 58%,#777 66%,#5a0200 82%,#ff2a1a);-webkit-mask:radial-gradient(circle closest-side,transparent 91%,#000 93%);mask:radial-gradient(circle closest-side,transparent 91%,#000 93%);animation:rot 9s linear infinite}
+.art2:hover i,.art2.activo i{animation-duration:1.200s}
+.cir img,.cir b{width:66px;height:66px;border-radius:50%}
+.cir img{object-fit:cover;display:block}
+.cir b{display:grid;place-items:center;font:italic 900 23px/1 "Exo RH",Anton,sans-serif;background:radial-gradient(circle at 35% 25%,#4a0a07,#150303 70%);box-shadow:inset 0 0 14px rgba(225,6,0,.45);text-shadow:0 2px 4px #000}
+.art2:hover .cir,.art2.activo .cir{transform:scale(1.070)}
+.nom{min-width:0;flex:1}
+.nom strong{display:block;overflow:hidden;font:400 19px/1.180 Anton,Impact,sans-serif;letter-spacing:.02em;transition:color .25s,text-shadow .25s}
+.art2:hover strong,.art2.activo strong{color:#fff;text-shadow:0 0 14px #ff2a1a,-1px 0 #ff2a1a}
+.nom small{display:block;margin-top:3px;font-size:13px;line-height:1.3;color:#a9a9a9}
+@media(max-width:1180px){.elenco{gap:8px}.art2{gap:11px;padding-inline:6px}.cir{width:70px;height:70px}.cir img,.cir b{width:57px;height:57px}}
+@media(max-width:1000px){.elenco{grid-template-columns:repeat(2,minmax(0,300px));justify-content:center;gap:10px 40px}}
+@media(max-width:700px){.elenco{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.art2{gap:10px;padding:8px 4px 8px 4px}.cir{width:60px;height:60px}.cir img,.cir b{width:49px;height:49px}.cir b{font-size:17px}.nom strong{font-size:16px}.nom small{font-size:12px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
 </style>
 <script>document.documentElement.classList.add("js")</script>
@@ -729,7 +755,7 @@ nav .wrap{flex-wrap:nowrap}
     <div>
       <p class="kick">En pantalla</p>
     <h2>Más de 390 videos musicales</h2>
-      <p class="lead">Artistas que han confiado en nosotros: Jeny López, Junior Posada, Jhony Rivera, Los de Yolombó, Los Duros del Despecho, Paul Álvarez, Amín de Los Diablitos del Vallenato, Sarita Forero, Landa Freak, Alex Martyn, Víctor Rodas, Los Romanceros de América, July Grajales, Yerick Rey, Karen Corrales, entre muchos más.</p>
+      <p class="lead">Artistas que han confiado en nosotros: Jeny López, Junior Posada, Jhonny Rivera, Los de Yolombó, Los Duros del Despecho, Paul Álvarez, Amín de Los Diablitos del Vallenato, Sarita Forero, Landa Freak, Alex Martyn, Víctor Rodas, Los Romanceros de América, July Grajales, Yerick Rey, Karen Corrales, entre muchos más.</p>
       <div class="genres"><span>Música popular</span><span>Vallenato</span><span>Cumbia</span><span>Corridos</span><span>Parranda</span><span>Románticas</span><span>Cristiana</span><span>Urbano</span><span>Reggaetón</span><span>Trap</span></div>
       <div class="cta"><a class="btn" href="https://www.youtube.com/playlist?list=PLhMf8536c1bNAGFYbuGTqYHX5YPRmjiv2" target="_blank" rel="noopener">Ver todos los videos</a></div>
     </div>
@@ -745,6 +771,25 @@ nav .wrap{flex-wrap:nowrap}
     <a id="c-yt" target="_blank" rel="noopener">Ver en YouTube</a>
     <button type="button" class="vx" id="c-cerrar" aria-label="Cerrar video">×</button>
   </dialog>
+</section>
+
+<section class="band artistas" id="artistas">
+  <div class="wrap">
+    <p class="kick">Han confiado en nosotros</p>
+    <h2>Artistas con los que hemos trabajado</h2>
+    <div class="elenco">
+      <button type="button" class="art2" data-yt="vCzX2YVYzXI" data-v="La Vagabundina" aria-label="Weimar Gallego: ver La Vagabundina"><span class="cir" aria-hidden="true"><i></i><b>WG</b></span><span class="nom"><strong>Weimar Gallego</strong><small>La Vagabundina</small></span></button>
+      <button type="button" class="art2" data-yt="gFd9X2ldMNs" data-v="Que Me Entierren Cantando" aria-label="Reinel Isaza: ver Que Me Entierren Cantando"><span class="cir" aria-hidden="true"><i></i><b>RI</b></span><span class="nom"><strong>Reinel Isaza</strong><small>Que Me Entierren Cantando</small></span></button>
+      <button type="button" class="art2" data-yt="nj6QjCjvOTw" data-v="Salí Con Mi Moza" aria-label="El Dueto del Pueblo: ver Salí Con Mi Moza"><span class="cir" aria-hidden="true"><i></i><b>DP</b></span><span class="nom"><strong>El Dueto del Pueblo</strong><small>Salí Con Mi Moza</small></span></button>
+      <button type="button" class="art2" data-yt="7t5GCakAIWk" data-v="El Vacilao" aria-label="Los Duros del Despecho: ver El Vacilao"><span class="cir" aria-hidden="true"><i></i><b>LD</b></span><span class="nom"><strong>Los Duros del Despecho</strong><small>El Vacilao</small></span></button>
+      <button type="button" class="art2" data-yt="17XAYfHqoCw" data-v="No Sabe" aria-label="Junior Posada: ver No Sabe"><span class="cir" aria-hidden="true"><i></i><b>JP</b></span><span class="nom"><strong>Junior Posada</strong><small>No Sabe</small></span></button>
+      <button type="button" class="art2" data-yt="ZGcF28r8CcI" data-fuera data-v="Falsas Ilusiones" aria-label="Jeny López: ver Falsas Ilusiones"><span class="cir" aria-hidden="true"><i></i><b>JL</b></span><span class="nom"><strong>Jeny López</strong><small>Falsas Ilusiones</small></span></button>
+      <button type="button" class="art2" data-yt="UWjbLEwzGWs" data-v="Amigos" aria-label="Paul Álvarez: ver Amigos"><span class="cir" aria-hidden="true"><i></i><b>PÁ</b></span><span class="nom"><strong>Paul Álvarez</strong><small>Amigos</small></span></button>
+      <button type="button" class="art2" data-yt="PDE2YHuoCEE" data-v="Lobo De Oveja" aria-label="Sarita Forero: ver Lobo De Oveja"><span class="cir" aria-hidden="true"><i></i><img src="a-sarita.webp" alt="" width="360" height="360" loading="lazy"></span><span class="nom"><strong>Sarita Forero</strong><small>Lobo De Oveja</small></span></button>
+      <button type="button" class="art2" data-yt="WX2jshaqHUE" data-v="El Beber Me Llama" aria-label="July Grajales: ver El Beber Me Llama"><span class="cir" aria-hidden="true"><i></i><b>JG</b></span><span class="nom"><strong>July Grajales</strong><small>El Beber Me Llama</small></span></button>
+      <button type="button" class="art2" data-yt="CuXt2PwieAQ" data-v="Vuelve A Tu Guarida" aria-label="Víctor Rodas: ver Vuelve A Tu Guarida"><span class="cir" aria-hidden="true"><i></i><b>VR</b></span><span class="nom"><strong>Víctor Rodas</strong><small>Vuelve A Tu Guarida</small></span></button>
+    </div>
+  </div>
 </section>
 
 <section class="band galeria" id="galeria">
@@ -964,7 +1009,7 @@ nav .wrap{flex-wrap:nowrap}
   const $$ = q => [...document.querySelectorAll(q)];
 
   // entrada de cada bloque al bajar
-  const grupos = ['.dato', '.plan', '.tira > div', '.band .kick', '.band h2', '.band .lead', '.plans .badge-top', '.gear', '.foto', '.bts figure', '.crew', '.step', '.zona', '.faq details', '.social', '.vid', '.genres span', '.badge', 'form'];
+  const grupos = ['.dato', '.plan', '.tira > div', '.band .kick', '.band h2', '.band .lead', '.plans .badge-top', '.gear', '.art2', '.foto', '.bts figure', '.crew', '.step', '.zona', '.faq details', '.social', '.vid', '.genres span', '.badge', 'form'];
   if (!quieto && 'IntersectionObserver' in window) {
     const ver = new IntersectionObserver(es => es.forEach(e => {
       if (!e.isIntersecting) return;
@@ -1009,8 +1054,7 @@ nav .wrap{flex-wrap:nowrap}
 
   // videos: se reproducen dentro de la página; el reproductor de YouTube solo carga al darle play
   const cine = document.getElementById('cine'), pan = document.getElementById('c-pan'), borrador = false;
-  $$('.vid').forEach(b => b.addEventListener('click', () => {
-    const id = b.dataset.yt, t = b.querySelector('strong').textContent + ' · ' + b.querySelector('small').textContent;
+  const verVideo = (id, t) => {
     document.getElementById('c-txt').textContent = t;
     document.getElementById('c-yt').href = 'https://www.youtube.com/watch?v=' + id;
     if (borrador) {
@@ -1024,7 +1068,29 @@ nav .wrap{flex-wrap:nowrap}
       pan.replaceChildren(f);
     }
     cine.showModal();
-  }));
+  };
+  $$('.vid').forEach(b => b.addEventListener('click', () => verVideo(b.dataset.yt, b.querySelector('strong').textContent + ' · ' + b.querySelector('small').textContent)));
+
+  // artistas: el nombre se descifra al tocarlo y luego abre su video
+  const signos = '/\\<>[]{}=+*#01';
+  $$('.art2').forEach(b => {
+    const n = b.querySelector('strong'), real = n.textContent;
+    let reloj = 0, espera = 0;
+    const descifra = () => {
+      if (quieto) return;
+      clearInterval(reloj);
+      const t0 = performance.now();
+      n.style.width = n.offsetWidth + 'px'; n.style.height = n.offsetHeight + 'px'; b.classList.add('activo');
+      reloj = setInterval(() => {
+        const k = (performance.now() - t0) / 620;
+        if (k >= 1) { clearInterval(reloj); n.textContent = real; n.style.width = n.style.height = ''; b.classList.remove('activo'); return; }
+        n.textContent = [...real].map((c, i) => c === ' ' || i / real.length < k ? c : signos[Math.random() * signos.length | 0]).join('');
+      }, 45);
+    };
+    b.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') descifra(); });
+    b.addEventListener('focus', () => { if (b.matches(':focus-visible')) descifra(); });
+    b.addEventListener('click', () => { if (espera) return; descifra(); if ('fuera' in b.dataset) { window.open('https://www.youtube.com/watch?v=' + b.dataset.yt, '_blank', 'noopener'); return; } espera = setTimeout(() => { espera = 0; verVideo(b.dataset.yt, b.dataset.v + ' · ' + real); }, quieto ? 0 : 680); });
+  });
   cine.addEventListener('close', () => pan.replaceChildren());
   cine.addEventListener('click', e => { if (e.target === cine) cine.close(); });
   document.getElementById('c-cerrar').addEventListener('click', () => cine.close());
