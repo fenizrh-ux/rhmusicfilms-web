@@ -527,6 +527,79 @@ nav .wrap{flex-wrap:nowrap}
  .foto.g-dupla{aspect-ratio:4/5}.foto.g-sarita,.foto.g-bosque{grid-column:span 1;aspect-ratio:3/4}
  .foto span{left:20px;bottom:18px}
 }
+/* videos dentro de la página */
+.vid{display:block;width:100%;padding:0;border:0;background:none;color:#fff;text-align:left;cursor:pointer;font:inherit}
+.vt{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;--c:22px;background:linear-gradient(135deg,#fff,#6e6e6e 22%,#ff2a1a 42%,#6a0200 62%,#d8d8d8 84%,#777);clip-path:polygon(var(--c) 0,62% 0,calc(62% + 8px) 8px,100% 8px,100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,38% 100%,calc(38% - 8px) calc(100% - 8px),0 calc(100% - 8px),0 var(--c))}
+.vt img{position:absolute;inset:3px;width:calc(100% - 6px);height:calc(100% - 6px);object-fit:cover;clip-path:inherit;transition:filter .5s;filter:brightness(.82)}
+.vid:hover img,.vid:focus-visible img{filter:brightness(1.080)}
+.pl{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#ff4a38,#c90600 45%,#7c0200);box-shadow:0 0 0 2px #fff,0 0 0 10px rgba(225,6,0,.28),0 14px 30px rgba(0,0,0,.7);transition:transform .3s,box-shadow .3s}
+.pl svg{width:28px;height:28px}
+.grande .pl{width:88px;height:88px;margin:-44px}.grande .pl svg{width:38px;height:38px}
+.vid:hover .pl,.vid:focus-visible .pl{transform:scale(1.120);box-shadow:0 0 0 2px #fff,0 0 0 16px rgba(225,6,0,.3),0 14px 34px rgba(0,0,0,.8)}
+.vtag{position:absolute;right:3px;top:24px;padding:7px 14px 7px 20px;background:linear-gradient(180deg,#ff2a1a,#8f0300);font-size:13px;font-weight:800;clip-path:polygon(10px 0,100% 0,100% 100%,0 100%)}
+.grande .vtag{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:clamp(17px,1.800vw,23px);letter-spacing:.02em}
+.vd{display:block;padding:14px 4px 0}
+.vd strong{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:25px;line-height:1.15}
+.grande .vd strong{font-size:34px}
+.vd small{display:block;margin-top:3px;font-size:15px;color:#bdbdbd}
+.tres{position:relative;max-width:1240px;margin:44px auto 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.cine .pantalla{width:min(94vw,1240px,calc(78dvh*16/9));aspect-ratio:16/9;background:#000;border:2px solid #b80500;box-shadow:0 0 90px rgba(225,6,0,.4);display:grid;place-items:center}
+.cine iframe{width:100%;height:100%;border:0;display:block}
+.cine .aviso{padding:24px;text-align:center;font:500 17px/1.5 Inter,sans-serif;max-width:46ch}
+.cine a{color:#fff;font-weight:600;font-size:15px;text-underline-offset:4px;padding:10px}
+@media(max-width:700px){.tres{grid-template-columns:minmax(0,1fr)}}
+/* ===== PLANES: bronce, plata y oro ===== */
+@font-face{font-family:"Exo RH";src:url(exo2.woff2) format("woff2");font-weight:900;font-style:italic;font-display:swap}
+.band.planes{overflow:hidden;padding-bottom:0;background-color:#070707;background-image:radial-gradient(50% 34% at 12% 100%,rgba(225,6,0,.42),transparent 70%),radial-gradient(46% 30% at 92% 100%,rgba(201,120,10,.34),transparent 70%),linear-gradient(118deg,rgba(190,5,0,.5) 0,rgba(90,0,0,.28) 9%,transparent 20%),radial-gradient(70% 60% at 55% 24%,#272727,transparent 75%)}
+.camara{position:absolute;right:0;top:0;width:min(56vw,720px);aspect-ratio:988/668;background:url(camara.webp) right top/cover no-repeat;-webkit-mask:radial-gradient(98% 96% at 78% 34%,#000 46%,transparent 92%);mask:radial-gradient(98% 96% at 78% 34%,#000 46%,transparent 92%);animation:flota 9s ease-in-out infinite}
+@keyframes flota{50%{transform:translate(-8px,8px) scale(1.015)}}
+.planes h2.doble{max-width:11em;text-transform:uppercase;font-size:clamp(40px,6.200vw,76px);line-height:1}
+.planes h2.doble em{display:block;width:max-content;max-width:100%;padding-right:.12em;font:italic 900 .88em/1.08 "Exo RH",Anton,sans-serif;letter-spacing:-.01em;background:linear-gradient(180deg,#ff4534,#e10600 45%,#8f0300);-webkit-background-clip:text;background-clip:text;color:transparent}
+.planes .lead{color:#dcdcdc;max-width:44ch}
+.bronce{--m1:#ffd0a6;--m2:#d97f45;--m3:#7c3a14;--luz:217,127,69}.plata{--m1:#fff;--m2:#b9bdc2;--m3:#5c6066;--luz:220,224,230}.oro{--m1:#fff0a8;--m2:#eeb41f;--m3:#8a5a02;--luz:238,180,31}
+.planes .plans{gap:26px;margin-top:64px;align-items:center}
+.planes .plan,.planes .plan:hover,.planes .plan.top{border:1.5px solid transparent;border-radius:26px;padding:30px 28px 30px;gap:18px;overflow:visible;animation:none;background:radial-gradient(300px circle at var(--mx,80%) var(--my,90%),rgba(var(--luz),.17),transparent 70%) padding-box,linear-gradient(160deg,rgba(26,26,26,.97),rgba(5,5,5,.97)) padding-box,conic-gradient(from var(--a),var(--m3),var(--m1) 12%,var(--m2) 22%,#2a2a2a 38%,var(--m3) 55%,var(--m1) 66%,var(--m2) 76%,#2a2a2a 90%,var(--m3)) border-box;box-shadow:0 30px 50px -24px rgba(0,0,0,.9),0 22px 60px -30px rgba(var(--luz),.6)}
+.planes .plan:hover{transform:translateY(-10px);animation:giro 5s linear infinite;box-shadow:0 30px 60px -18px rgba(var(--luz),.5)}
+.planes .plan.top{padding-block:42px;transform:none;animation:giro 9s linear infinite}
+.planes .plan.top:hover{transform:translateY(-10px)}
+.planes .plan::before{content:"";position:absolute;left:0;top:0;width:104px;height:122px;border-radius:25px 0 0 0;background:linear-gradient(100deg,var(--m3),var(--m2) 30%,var(--m1) 48%,var(--m2) 62%,var(--m3));clip-path:polygon(0 0,100% 0,54% 40%,0 100%);opacity:.95}
+.planes .plan::after{content:"";position:absolute;left:0;top:0;width:104px;height:122px;background:linear-gradient(120deg,transparent,rgba(0,0,0,.45));clip-path:polygon(100% 0,78% 0,30% 34%,0 74%,0 100%,54% 40%)}
+.cab{position:relative;z-index:1;display:flex;align-items:center;gap:18px;padding:0 0 20px 22px}
+.cab::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,transparent,#555 25%,var(--m1) 45%,var(--m2) 55%,#555 75%,transparent)}
+.planes .plan h3{font:italic 900 clamp(30px,3vw,42px)/.95 "Exo RH",Anton,sans-serif;text-transform:uppercase;padding-right:.1em;background:linear-gradient(180deg,var(--m1) 8%,var(--m2) 48%,var(--m3) 60%,var(--m2) 96%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.planes .plan h3 small{display:block;font-size:.52em;line-height:1.3;color:#fff}
+.aro{position:relative;flex:none;width:112px;height:112px;border-radius:50%;display:grid;place-items:center;filter:drop-shadow(0 10px 14px rgba(0,0,0,.85));background:radial-gradient(circle,transparent 0 57%,transparent 57%),#0b0b0b}
+.aro::before,.aro::after,.aro i{content:"";position:absolute;border-radius:50%}
+.aro::before{inset:0;background:conic-gradient(from 20deg,var(--m2),var(--m1) 9%,var(--m2) 20%,var(--m3) 34%,var(--m2) 47%,var(--m1) 56%,var(--m2) 66%,var(--m3) 84%,var(--m2));-webkit-mask:radial-gradient(circle closest-side,transparent 88%,#000 89%);mask:radial-gradient(circle closest-side,transparent 88%,#000 89%);animation:rot 12s linear infinite}
+.aro::after{inset:13px;background:conic-gradient(from 200deg,var(--m3),var(--m2) 14%,var(--m1) 24%,var(--m3) 42%,#333 52%,var(--m2) 68%,var(--m1) 76%,var(--m3));-webkit-mask:radial-gradient(circle closest-side,transparent 83%,#000 85%);mask:radial-gradient(circle closest-side,transparent 83%,#000 85%);animation:rot 8s linear infinite reverse}
+.aro i{inset:9px;border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 0 18px rgba(var(--luz),.4)}
+.aro b{position:relative;z-index:1;font:italic 900 34px/1 "Exo RH",Anton,sans-serif;letter-spacing:-.04em;padding-right:.1em;background:linear-gradient(180deg,var(--m1),var(--m2) 55%,var(--m3));-webkit-background-clip:text;background-clip:text;color:transparent}
+.planes .plan ul{gap:13px;padding:6px 0 8px 14px;color:#ececec}
+.planes .plan li{padding-left:34px}
+.planes .plan li::before{content:"";left:0;top:.32em;width:19px;height:14px;background:linear-gradient(135deg,var(--m1),var(--m2) 60%,var(--m3));clip-path:polygon(0 52%,15% 36%,37% 62%,84% 0,100% 14%,39% 100%)}
+.planes .plan .btn{text-transform:uppercase;font-size:15px;min-height:52px;gap:12px}
+.planes .plan .btn.ghost{background:linear-gradient(#0a0a0a,#0a0a0a) padding-box,linear-gradient(100deg,var(--m3),var(--m1) 30%,var(--m2) 60%,var(--m3)) border-box;border-width:2px}
+.planes .plan .btn.ghost:hover{background:linear-gradient(100deg,var(--m2),var(--m1) 45%,var(--m2)) padding-box,linear-gradient(100deg,var(--m1),var(--m2)) border-box;color:#111}
+.fle{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.500;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s}.btn:hover .fle{transform:translateX(5px)}
+.planes .badge-top{left:auto;right:30px;top:-15px;transform:none;z-index:2;border-radius:9px;text-transform:uppercase;font-size:14px;padding:8px 16px;background:linear-gradient(180deg,#ff2a1a,#b80500)}
+.planes .badge-top::before{content:"★";margin-right:7px}
+.planes .pnote{position:relative}
+.tira{position:relative;display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;align-items:center;gap:20px;margin-top:56px;padding:24px 0}
+.tira::before{content:"";position:absolute;inset:0 -50vw;background:rgba(0,0,0,.72);border-top:1px solid #3a0805}
+.tira>div{position:relative;display:flex;align-items:center;gap:16px;font-size:16px;line-height:1.35;color:#eee}
+.tira svg{width:48px;height:48px;flex:none;fill:none;stroke:#fff;stroke-width:1.800;stroke-linejoin:round;stroke-linecap:round}
+.tira .marca{padding-left:34px;font-family:Anton,Impact,sans-serif}
+.tira .marca::before{content:"";position:absolute;left:4px;top:-4px;bottom:-4px;width:3px;background:#e10600;transform:skewX(-18deg)}
+@media(max-width:1060px){.planes .plans{gap:14px}.planes .plan,.planes .plan:hover,.planes .plan.top{padding-inline:18px}.cab{flex-direction:column;align-items:flex-start;gap:12px;padding-left:34px}.planes .plan ul{padding-left:4px}.planes .plan .btn{font-size:13px;padding:0 10px}}
+@media(max-width:860px){.planes .plans{grid-template-columns:minmax(0,1fr);gap:34px}.cab{flex-direction:row;align-items:center;padding-left:22px}.planes .plan .btn{font-size:15px}.tira{grid-template-columns:repeat(2,minmax(0,1fr))}.camara{width:78vw;opacity:.55}.planes .plan h3{font-size:40px}}
+@media(max-width:600px){.tira>div{gap:10px;font-size:14px}.tira svg{width:36px;height:36px}.tira .marca{padding-left:20px}.tira img{width:44px;height:auto}.aro{width:100px;height:100px}.aro b{font-size:30px}.planes .plan h3{font-size:36px}.cab{padding-left:14px;gap:14px}}
+.planes .plan .btn.ghost,.planes .plan .btn.ghost:hover{border-color:transparent}
+.planes .plan h3{background-image:linear-gradient(180deg,var(--m1) 10%,var(--m2) 60%,var(--m1) 78%,var(--m2) 100%)}
+.planes .plan h3 small{-webkit-text-fill-color:#fff}
+.camara{-webkit-mask:linear-gradient(90deg,transparent,#000 34%),linear-gradient(#000 55%,transparent 96%);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 34%) intersect,linear-gradient(#000 55%,transparent 96%)}
+@media(max-width:1060px){.camara{opacity:.6}}
+/* botón de play abajo, para no tapar los títulos */
+.pl,.grande .pl{left:26px;top:auto;bottom:26px;margin:0}.grande .pl{width:76px;height:76px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
 </style>
 <script>document.documentElement.classList.add("js")</script>
@@ -574,37 +647,33 @@ nav .wrap{flex-wrap:nowrap}
 
 <div class="strip"><div class="track"><div class="set"><span>Guion</span><i class="dia"></i><span>Dirección</span><i class="dia"></i><span>Grabación</span><i class="dia"></i><span>Edición</span><i class="dia"></i></div><div class="set" aria-hidden="true"><span>Guion</span><i class="dia"></i><span>Dirección</span><i class="dia"></i><span>Grabación</span><i class="dia"></i><span>Edición</span><i class="dia"></i></div><div class="set" aria-hidden="true"><span>Guion</span><i class="dia"></i><span>Dirección</span><i class="dia"></i><span>Grabación</span><i class="dia"></i><span>Edición</span><i class="dia"></i></div><div class="set" aria-hidden="true"><span>Guion</span><i class="dia"></i><span>Dirección</span><i class="dia"></i><span>Grabación</span><i class="dia"></i><span>Edición</span><i class="dia"></i></div><div class="set" aria-hidden="true"><span>Guion</span><i class="dia"></i><span>Dirección</span><i class="dia"></i><span>Grabación</span><i class="dia"></i><span>Edición</span><i class="dia"></i></div><div class="set" aria-hidden="true"><span>Guion</span><i class="dia"></i><span>Dirección</span><i class="dia"></i><span>Grabación</span><i class="dia"></i><span>Edición</span><i class="dia"></i></div></div></div>
 
-<section class="band" id="planes">
+<section class="band planes" id="planes">
+  <div class="camara" aria-hidden="true"></div>
   <div class="wrap">
     <p class="kick">Escoge el tuyo</p>
-    <h2>Planes de video musical</h2>
+    <h2 class="doble">Planes de <em>video musical</em></h2>
     <p class="lead">Escoge el plan que va con tu canción. Te enviamos la cotización por WhatsApp.</p>
-    <div class="plans"><article class="plan" style="--medal:#b0703c">
-        <div class="medal" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.6l-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z" class="mstar" stroke-linejoin="round"/></svg></div>
-        <h3>Plan Bronce</h3>
+    <div class="plans"><article class="plan bronce" style="--medal:#b0703c">
+        <div class="cab"><div class="aro" aria-hidden="true"><i></i><b>RH</b></div><h3><small>Plan</small> Bronce</h3></div>
         <ul><li>Guion y dirección</li><li>Media jornada de grabación</li><li>1 locación</li><li>Edición y color profesional</li><li>1 versión vertical para redes</li></ul>
-        <a class="btn ghost" href="https://wa.me/573126435147?text=%C2%A1Hola%2C%20RH%20Music%20Films%21%20Quiero%20cotizar%20el%20Plan%20Bronce%20para%20mi%20video%20musical." target="_blank" rel="noopener">Cotizar Plan Bronce</a>
-      </article><article class="plan top" style="--medal:#c9ccd1"><span class="badge-top">El más elegido</span>
-        <div class="medal" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.6l-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z" class="mstar" stroke-linejoin="round"/></svg></div>
-        <h3>Plan Plata</h3>
+        <a class="btn ghost" href="https://wa.me/573126435147?text=%C2%A1Hola%2C%20RH%20Music%20Films%21%20Quiero%20cotizar%20el%20Plan%20Bronce%20para%20mi%20video%20musical." target="_blank" rel="noopener">Cotizar Plan Bronce<svg class="fle" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+      </article><article class="plan plata top" style="--medal:#c9ccd1"><span class="badge-top">El más elegido</span>
+        <div class="cab"><div class="aro" aria-hidden="true"><i></i><b>RH</b></div><h3><small>Plan</small> Plata</h3></div>
         <ul><li>Guion y dirección</li><li>Jornada completa de grabación</li><li>2 o 3 locaciones</li><li>Iluminación profesional</li><li>Color cinematográfico</li><li>3 clips verticales para TikTok y Reels</li></ul>
-        <a class="btn" href="https://wa.me/573126435147?text=%C2%A1Hola%2C%20RH%20Music%20Films%21%20Quiero%20cotizar%20el%20Plan%20Plata%20para%20mi%20video%20musical." target="_blank" rel="noopener">Cotizar Plan Plata</a>
-      </article><article class="plan" style="--medal:#e3b341">
-        <div class="medal" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.6l-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z" class="mstar" stroke-linejoin="round"/></svg></div>
-        <h3>Plan Oro</h3>
+        <a class="btn" href="https://wa.me/573126435147?text=%C2%A1Hola%2C%20RH%20Music%20Films%21%20Quiero%20cotizar%20el%20Plan%20Plata%20para%20mi%20video%20musical." target="_blank" rel="noopener">Cotizar Plan Plata<svg class="fle" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+      </article><article class="plan oro" style="--medal:#e3b341">
+        <div class="cab"><div class="aro" aria-hidden="true"><i></i><b>RH</b></div><h3><small>Plan</small> Oro</h3></div>
         <ul><li>Concepto creativo, guion y dirección</li><li>Jornada completa de grabación</li><li>Hasta 4 locaciones</li><li>Dirección de arte</li><li>Humo, luces y efectos visuales</li><li>5 clips verticales para redes</li></ul>
-        <a class="btn ghost" href="https://wa.me/573126435147?text=%C2%A1Hola%2C%20RH%20Music%20Films%21%20Quiero%20cotizar%20el%20Plan%20Oro%20para%20mi%20video%20musical." target="_blank" rel="noopener">Cotizar Plan Oro</a>
+        <a class="btn ghost" href="https://wa.me/573126435147?text=%C2%A1Hola%2C%20RH%20Music%20Films%21%20Quiero%20cotizar%20el%20Plan%20Oro%20para%20mi%20video%20musical." target="_blank" rel="noopener">Cotizar Plan Oro<svg class="fle" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
       </article></div>
     <p class="note pnote">En todos los planes: las fotos y los diseños para el lanzamiento se cobran por separado.</p>
+    <div class="tira"><div><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 18L41.500 8l1.800 6.500L5 22z"/><path d="M13 15.800l5 3.600M22 13.300l5 3.500M31 10.900l5 3.500"/><rect x="5" y="22" width="38" height="20" rx="2"/></svg><span>Producción<br>profesional</span></div><div><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M13 8h22l9 11-20 22L4 19zM4 19h40M17 19l7 22 7-22-7-11z"/></svg><span>Más de 390<br>videos realizados</span></div><div><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 6h20v12a10 10 0 0 1-20 0zM14 10H6c0 7 3 11 9 11M34 10h8c0 7-3 11-9 11M24 28v8M16 42h16M19 36h10v6H19z"/></svg><span>Creando<br>desde 2018</span></div><div class="marca"><img src="logo-sm.webp" alt="" width="64" height="61" loading="lazy"><span>La Fábrica<br>de Sueños</span></div></div>
   </div>
 </section>
 
 <section class="band port" id="portafolio"><span class="ghostw" aria-hidden="true">VIDEOS</span>
   <div class="wrap">
-    <a class="screen" href="https://www.youtube.com/playlist?list=PLhMf8536c1bNAGFYbuGTqYHX5YPRmjiv2" target="_blank" rel="noopener" aria-label="Ver los audiovisuales en YouTube">
-      <span class="play"><svg width="34" height="34" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></span>
-      <span class="count">394</span><span class="tag">Playlist RH MUSIC FILMS – AUDIOVISUALES · YouTube</span>
-    </a>
+    <button type="button" class="vid grande" data-yt="vCzX2YVYzXI" aria-label="Ver La Vagabundina, Weimar Gallego ft. Reinel Isaza · Video oficial"><span class="vt"><img src="v-vagabundina.webp" alt="Video musical La Vagabundina, Weimar Gallego ft. Reinel Isaza · Video oficial" loading="lazy" width="1280" height="720"><i class="pl"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></i><b class="vtag">+58 millones de vistas</b></span><span class="vd"><strong>La Vagabundina</strong><small>Weimar Gallego ft. Reinel Isaza · Video oficial</small></span></button>
     <div>
       <p class="kick">En pantalla</p>
     <h2>Más de 390 videos musicales</h2>
@@ -613,6 +682,17 @@ nav .wrap{flex-wrap:nowrap}
       <div class="cta"><a class="btn" href="https://www.youtube.com/playlist?list=PLhMf8536c1bNAGFYbuGTqYHX5YPRmjiv2" target="_blank" rel="noopener">Ver todos los videos</a></div>
     </div>
   </div>
+  <div class="tres">
+    <button type="button" class="vid " data-yt="UWjbLEwzGWs" aria-label="Ver Amigos, Paul Álvarez · Video oficial"><span class="vt"><img src="v-amigos.webp" alt="Video musical Amigos, Paul Álvarez · Video oficial" loading="lazy" width="1280" height="720"><i class="pl"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></i><b class="vtag">+379 mil vistas</b></span><span class="vd"><strong>Amigos</strong><small>Paul Álvarez · Video oficial</small></span></button>
+    <button type="button" class="vid " data-yt="Q8w5A3bAaMs" aria-label="Ver Cada Diciembre, Sarita Forero"><span class="vt"><img src="v-diciembre.webp" alt="Video musical Cada Diciembre, Sarita Forero" loading="lazy" width="1280" height="720"><i class="pl"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></i><b class="vtag">Nuevo</b></span><span class="vd"><strong>Cada Diciembre</strong><small>Sarita Forero</small></span></button>
+    <button type="button" class="vid " data-yt="cSfr4cEnTIA" aria-label="Ver Intrusa, Feniz El Legendario · Video oficial"><span class="vt"><img src="v-intrusa.webp" alt="Video musical Intrusa, Feniz El Legendario · Video oficial" loading="lazy" width="1280" height="720"><i class="pl"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></i><b class="vtag">Video oficial</b></span><span class="vd"><strong>Intrusa</strong><small>Feniz El Legendario · Video oficial</small></span></button>
+  </div>
+  <dialog class="visor cine" id="cine" aria-label="Reproductor de video">
+    <div class="pantalla" id="c-pan"></div>
+    <p id="c-txt"></p>
+    <a id="c-yt" target="_blank" rel="noopener">Ver en YouTube</a>
+    <button type="button" class="vx" id="c-cerrar" aria-label="Cerrar video">×</button>
+  </dialog>
 </section>
 
 <section class="band galeria" id="galeria">
@@ -834,7 +914,7 @@ nav .wrap{flex-wrap:nowrap}
   const $$ = q => [...document.querySelectorAll(q)];
 
   // entrada de cada bloque al bajar
-  const grupos = ['.meta div', '.band .kick', '.band h2', '.band .lead', '.plans .badge-top', '.gear', '.foto', '.bts figure', '.crew', '.step', '.zona', '.faq details', '.social', '.screen', '.genres span', '.badge', 'form'];
+  const grupos = ['.meta div', '.plan', '.tira > div', '.band .kick', '.band h2', '.band .lead', '.plans .badge-top', '.gear', '.foto', '.bts figure', '.crew', '.step', '.zona', '.faq details', '.social', '.vid', '.genres span', '.badge', 'form'];
   if (!quieto && 'IntersectionObserver' in window) {
     const ver = new IntersectionObserver(es => es.forEach(e => {
       if (!e.isIntersecting) return;
@@ -876,6 +956,28 @@ nav .wrap{flex-wrap:nowrap}
     const color = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('viva', e.isIntersecting)), { rootMargin: '-32% 0px -32% 0px' });
     fotos.forEach(f => color.observe(f));
   }
+
+  // videos: se reproducen dentro de la página; el reproductor de YouTube solo carga al darle play
+  const cine = document.getElementById('cine'), pan = document.getElementById('c-pan'), borrador = false;
+  $$('.vid').forEach(b => b.addEventListener('click', () => {
+    const id = b.dataset.yt, t = b.querySelector('strong').textContent + ' · ' + b.querySelector('small').textContent;
+    document.getElementById('c-txt').textContent = t;
+    document.getElementById('c-yt').href = 'https://www.youtube.com/watch?v=' + id;
+    if (borrador) {
+      const a = document.createElement('div'); a.className = 'aviso';
+      a.textContent = 'Aquí se reproduce el video en la página publicada. La vista previa de Claude no permite cargar YouTube: usa el enlace de abajo para verlo.';
+      pan.replaceChildren(a);
+    } else {
+      const f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&playsinline=1&hl=es';
+      f.title = t; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true; f.referrerPolicy = 'strict-origin-when-cross-origin';
+      pan.replaceChildren(f);
+    }
+    cine.showModal();
+  }));
+  cine.addEventListener('close', () => pan.replaceChildren());
+  cine.addEventListener('click', e => { if (e.target === cine) cine.close(); });
+  document.getElementById('c-cerrar').addEventListener('click', () => cine.close());
 
   // luz que sigue el cursor en las tarjetas
   $$('.gear, .plan, .social, .zona').forEach(c => {
