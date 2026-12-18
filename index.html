@@ -647,6 +647,17 @@ nav .wrap{flex-wrap:nowrap}
 @media(min-width:861px){.hero .portada h1{flex-wrap:nowrap;white-space:nowrap;font-size:min(7.500vw,106px)}}
 @media(max-width:860px){.hero .portada h1{font-size:13.600vw}}
 @media(max-width:700px){.intro{width:126%;margin-bottom:-9vw}}
+/* título fino y simétrico */
+.intro{margin-bottom:clamp(-72px,-5.400vw,-30px)}
+.hero .portada h1{display:flex;flex-wrap:nowrap;align-items:center;justify-content:center;gap:0 .3em;white-space:nowrap;font-size:min(4.300vw,56px);letter-spacing:.07em;filter:drop-shadow(0 4px 10px #000);animation:aparece 1.100s .2s cubic-bezier(.2,.8,.2,1) both}
+@keyframes aparece{from{opacity:0;letter-spacing:.22em}}
+.hero .portada h1 .t1,.hero .portada h1 .t2{font:400 1em/1.150 Anton,Impact,sans-serif;letter-spacing:inherit;padding:0;background:linear-gradient(180deg,#fff 30%,#bdbdbd);-webkit-background-clip:text;background-clip:text;color:transparent;animation:none}
+.hero .portada h1 .t2{margin-right:-.07em}
+.hero .portada h1::before,.hero .portada h1::after{content:"";flex:none;width:clamp(40px,9vw,130px);height:13px;margin:0 .22em;background:linear-gradient(90deg,transparent,#e10600) 0 50%/calc(100% - 18px) 2px no-repeat,conic-gradient(from 45deg at 50% 50%,#ff2a1a 0 25%,#ff2a1a 0) 100% 50%/0 0 no-repeat;clip-path:polygon(0 0,calc(100% - 13px) 0,calc(100% - 13px) 50%,calc(100% - 6.500px) 0,100% 50%,calc(100% - 6.500px) 100%,calc(100% - 13px) 50%,calc(100% - 13px) 100%,0 100%)}
+.hero .portada h1::before,.hero .portada h1::after{background:linear-gradient(90deg,transparent,#e10600) 0 50%/calc(100% - 18px) 2px no-repeat,linear-gradient(#ff2a1a,#ff2a1a) 100% 0/13px 100% no-repeat}
+.hero .portada h1::after{transform:scaleX(-1)}
+.hero .portada .lead{margin-top:14px}
+@media(max-width:700px){.intro{margin-bottom:-5vw}.hero .portada h1{font-size:7.300vw;letter-spacing:.04em}.hero .portada h1 .t2{margin-right:-.04em}.hero .portada h1::before,.hero .portada h1::after{display:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
 </style>
 <script>document.documentElement.classList.add("js")</script>
