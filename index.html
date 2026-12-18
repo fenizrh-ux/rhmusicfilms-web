@@ -603,8 +603,19 @@ nav .wrap{flex-wrap:nowrap}
 .band.planes{background-image:radial-gradient(50% 34% at 12% 100%,rgba(225,6,0,.42),transparent 70%),radial-gradient(46% 30% at 92% 100%,rgba(201,120,10,.34),transparent 70%),linear-gradient(118deg,rgba(190,5,0,.5) 0,rgba(90,0,0,.28) 9%,transparent 20%)}
 @media(max-width:1060px){.camara{width:64vw;opacity:.9}.planes .lead{max-width:30ch}}
 @media(max-width:700px){.camara{position:relative;width:calc(100% + 40px);margin:-40px -20px -60px;opacity:1;mask:linear-gradient(#0000,#000 14%,#000 76%,#0000);-webkit-mask:linear-gradient(#0000,#000 14%,#000 76%,#0000)}}
-/* botón de play abajo, para no tapar los títulos */
-.pl,.grande .pl{left:26px;top:auto;bottom:26px;margin:0}.grande .pl{width:76px;height:76px}
+/* portadas limpias: play, título y vistas van debajo */
+.vt img{filter:brightness(.94)}
+.vd{display:flex;align-items:center;gap:14px;padding:16px 2px 0}
+.vi{flex:1;min-width:0}
+.pl,.grande .pl{position:static;flex:none;margin:0;width:50px;height:50px;box-shadow:0 0 0 2px #fff,0 8px 18px rgba(225,6,0,.45)}
+.pl svg,.grande .pl svg{width:22px;height:22px}
+.grande .pl{width:66px;height:66px}.grande .pl svg{width:30px;height:30px}
+.vid:hover .pl,.vid:focus-visible .pl{box-shadow:0 0 0 2px #fff,0 0 0 9px rgba(225,6,0,.35),0 10px 22px rgba(225,6,0,.6)}
+.vtag,.grande .vtag{position:static;flex:none;align-self:center;clip-path:none;padding:0 0 0 14px;background:none;border-left:2px solid #e10600;color:#fff;font:700 14px/1.25 Inter,sans-serif;letter-spacing:0;white-space:nowrap}
+.vtag em{display:block;font:400 22px/1.1 Anton,Impact,sans-serif;color:#ff4a3a}
+.grande .vtag em{font-size:34px}
+@media(max-width:1060px) and (min-width:701px){.tres .vd{flex-wrap:wrap;gap:10px}.tres .pl{width:42px;height:42px}.tres .vd strong{font-size:21px}.tres .vtag{flex-basis:100%;padding-left:10px}.tres .vtag em{display:inline;margin-right:5px}}
+@media(max-width:480px){.grande .pl{width:52px;height:52px}.grande .vd strong{font-size:26px}.vd small{font-size:13px}.grande .vtag em{font-size:26px}.vtag{font-size:12px!important}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
 </style>
 <script>document.documentElement.classList.add("js")</script>
@@ -678,7 +689,7 @@ nav .wrap{flex-wrap:nowrap}
 
 <section class="band port" id="portafolio"><span class="ghostw" aria-hidden="true">VIDEOS</span>
   <div class="wrap">
-    <button type="button" class="vid grande" data-yt="vCzX2YVYzXI" aria-label="Ver La Vagabundina, Weimar Gallego ft. Reinel Isaza · Video oficial"><span class="vt"><img src="v-vagabundina.webp" alt="Video musical La Vagabundina, Weimar Gallego ft. Reinel Isaza · Video oficial" loading="lazy" width="1280" height="720"><i class="pl"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></i><b class="vtag">+58 millones de vistas</b></span><span class="vd"><strong>La Vagabundina</strong><small>Weimar Gallego ft. Reinel Isaza · Video oficial</small></span></button>
+    <button type="button" class="vid grande" data-yt="vCzX2YVYzXI" aria-label="Ver La Vagabundina, Weimar Gallego ft. Reinel Isaza · Video oficial"><span class="vt"><img src="v-vagabundina.webp" alt="Video musical La Vagabundina, Weimar Gallego ft. Reinel Isaza · Video oficial" loading="lazy" width="1280" height="720"></span><span class="vd"><i class="pl"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></i><span class="vi"><strong>La Vagabundina</strong><small>Weimar Gallego ft. Reinel Isaza · Video oficial</small></span><b class="vtag"><em>+58 M</em>de vistas</b></span></button>
     <div>
       <p class="kick">En pantalla</p>
     <h2>Más de 390 videos musicales</h2>
@@ -688,9 +699,9 @@ nav .wrap{flex-wrap:nowrap}
     </div>
   </div>
   <div class="tres">
-    <button type="button" class="vid " data-yt="UWjbLEwzGWs" aria-label="Ver Amigos, Paul Álvarez · Video oficial"><span class="vt"><img src="v-amigos.webp" alt="Video musical Amigos, Paul Álvarez · Video oficial" loading="lazy" width="1280" height="720"><i class="pl"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></i><b class="vtag">+379 mil vistas</b></span><span class="vd"><strong>Amigos</strong><small>Paul Álvarez · Video oficial</small></span></button>
-    <button type="button" class="vid " data-yt="Q8w5A3bAaMs" aria-label="Ver Cada Diciembre, Sarita Forero"><span class="vt"><img src="v-diciembre.webp" alt="Video musical Cada Diciembre, Sarita Forero" loading="lazy" width="1280" height="720"><i class="pl"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></i><b class="vtag">Nuevo</b></span><span class="vd"><strong>Cada Diciembre</strong><small>Sarita Forero</small></span></button>
-    <button type="button" class="vid " data-yt="cSfr4cEnTIA" aria-label="Ver Intrusa, Feniz El Legendario · Video oficial"><span class="vt"><img src="v-intrusa.webp" alt="Video musical Intrusa, Feniz El Legendario · Video oficial" loading="lazy" width="1280" height="720"><i class="pl"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></i><b class="vtag">Video oficial</b></span><span class="vd"><strong>Intrusa</strong><small>Feniz El Legendario · Video oficial</small></span></button>
+    <button type="button" class="vid " data-yt="UWjbLEwzGWs" aria-label="Ver Amigos, Paul Álvarez · Video oficial"><span class="vt"><img src="v-amigos.webp" alt="Video musical Amigos, Paul Álvarez · Video oficial" loading="lazy" width="1280" height="720"></span><span class="vd"><i class="pl"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></i><span class="vi"><strong>Amigos</strong><small>Paul Álvarez · Video oficial</small></span><b class="vtag"><em>+379 mil</em>vistas</b></span></button>
+    <button type="button" class="vid " data-yt="Q8w5A3bAaMs" aria-label="Ver Cada Diciembre, Sarita Forero"><span class="vt"><img src="v-diciembre.webp" alt="Video musical Cada Diciembre, Sarita Forero" loading="lazy" width="1280" height="720"></span><span class="vd"><i class="pl"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></i><span class="vi"><strong>Cada Diciembre</strong><small>Sarita Forero</small></span><b class="vtag"><em>Nuevo</em>2026</b></span></button>
+    <button type="button" class="vid " data-yt="cSfr4cEnTIA" aria-label="Ver Intrusa, Feniz El Legendario · Video oficial"><span class="vt"><img src="v-intrusa.webp" alt="Video musical Intrusa, Feniz El Legendario · Video oficial" loading="lazy" width="1280" height="720"></span><span class="vd"><i class="pl"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></i><span class="vi"><strong>Intrusa</strong><small>Feniz El Legendario · Video oficial</small></span></span></button>
   </div>
   <dialog class="visor cine" id="cine" aria-label="Reproductor de video">
     <div class="pantalla" id="c-pan"></div>
